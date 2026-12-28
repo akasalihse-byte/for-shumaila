@@ -91,7 +91,6 @@
     overflow: hidden;
   }
 
-  /* Ribbon cross */
   .ribbon-v {
     position: absolute; top: 0; bottom: 0; width: 34px; left: 50%; transform: translateX(-50%);
     background: linear-gradient(90deg, #7e1633, #c8325a 48%, #7e1633);
@@ -176,24 +175,32 @@
   .highlight-name { color: #8b1e3f; font-weight: 700; font-style: italic; }
   .divider { width: 110px; height: 1px; background: linear-gradient(90deg, transparent, #c9a155, transparent); margin: 20px auto; }
 
+  /* Cropped portraits (removes top/bottom screenshot bars) */
   .hero-portrait {
     width: 175px;
     height: 225px;
-    object-fit: cover;
-    object-position: top center;
     border-radius: 16px;
     border: 3px solid #cfa555;
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
     margin: 14px auto 18px;
-    display: block;
+    overflow: hidden;
     cursor: pointer;
+    background: #eadbc6;
+  }
+  .hero-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transform: scale(1.26) translateY(-3%);
+    transform-origin: center center;
   }
 
-  /* Keepsake Photo Gallery */
   .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
     margin-top: 16px;
   }
   .photo-tile {
@@ -210,8 +217,10 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top center;
+    object-position: center;
     display: block;
+    transform: scale(1.26) translateY(-3%);
+    transform-origin: center center;
   }
 
   /* Royal scrolls — slow, graceful unroll */
@@ -313,7 +322,9 @@
   <div class="page-card">
     <div class="small-label">My Light &amp; My Muse</div>
     <h1 class="script-title">Dearest Shumaila</h1>
-    <img src="1000784077.jpg" alt="Shumaila holding a white lily" class="hero-portrait" data-full="1000784077.jpg">
+    <div class="hero-portrait" data-full="1000784077.jpeg">
+      <img src="1000784077.jpeg" alt="Shumaila holding a white lily">
+    </div>
     <div class="divider"></div>
     <p class="message-text">Whether I whisper <span class="highlight-name">Diya</span> when you brighten my darkest days, or <span class="highlight-name">Shailey</span> when my heart softens at your grace—every name I give you is a prayer of gratitude.</p>
     <p class="message-text">You are my peace, my romance, and a beauty that lingers long after the moment passes.</p>
@@ -361,18 +372,17 @@
     <div class="script-title" style="font-size:2.3rem;">Frames of My Heart</div>
     <p class="message-text" style="font-size:1.08rem;">Tap any portrait to view it up close.</p>
     <div class="gallery-grid">
-      <div class="photo-tile" data-full="1000784077.jpg"><img src="1000784077.jpg" alt="Shumaila portrait 1"></div>
-      <div class="photo-tile" data-full="1000784076.jpg"><img src="1000784076.jpg" alt="Shumaila portrait 2"></div>
-      <div class="photo-tile" data-full="1000784075.jpg"><img src="1000784075.jpg" alt="Shumaila portrait 3"></div>
-      <div class="photo-tile" data-full="1000784074.jpg"><img src="1000784074.jpg" alt="Shumaila portrait 4"></div>
-      <div class="photo-tile" data-full="1000784073.jpg"><img src="1000784073.jpg" alt="Shumaila portrait 5"></div>
-      <div class="photo-tile" data-full="1000784072.jpg"><img src="1000784072.jpg" alt="Shumaila portrait 6"></div>
-      <div class="photo-tile" data-full="1000784070.jpg"><img src="1000784070.jpg" alt="Shumaila portrait 7"></div>
-      <div class="photo-tile" data-full="1000784069.jpg"><img src="1000784069.jpg" alt="Shumaila portrait 8"></div>
-      <div class="photo-tile" data-full="1000784068.jpg"><img src="1000784068.jpg" alt="Shumaila portrait 9"></div>
+      <div class="photo-tile" data-full="1000784077.jpeg"><img src="1000784077.jpeg" alt="Shumaila portrait 1"></div>
+      <div class="photo-tile" data-full="1000784076.jpeg"><img src="1000784076.jpeg" alt="Shumaila portrait 2"></div>
+      <div class="photo-tile" data-full="1000784075.jpeg"><img src="1000784075.jpeg" alt="Shumaila portrait 3"></div>
+      <div class="photo-tile" data-full="1000784074.jpeg"><img src="1000784074.jpeg" alt="Shumaila portrait 4"></div>
+      <div class="photo-tile" data-full="1000784073.jpeg"><img src="1000784073.jpeg" alt="Shumaila portrait 5"></div>
+      <div class="photo-tile" data-full="1000784072.jpeg"><img src="1000784072.jpeg" alt="Shumaila portrait 6"></div>
+      <div class="photo-tile" data-full="1000784070.jpeg"><img src="1000784070.jpeg" alt="Shumaila portrait 7"></div>
+      <div class="photo-tile" data-full="1000784069.jpeg"><img src="1000784069.jpeg" alt="Shumaila portrait 8"></div>
+      <div class="photo-tile" data-full="1000784068.jpeg"><img src="1000784068.jpeg" alt="Shumaila portrait 9"></div>
+      <div class="photo-tile" data-full="1000784067.jpeg"><img src="1000784067.jpeg" alt="Shumaila portrait 10"></div>
     </div>
-    <div class="divider"></div>
-    <div class="photo-tile" style="max-width:190px;margin:0 auto;" data-full="1000784067.jpg"><img src="1000784067.jpg" alt="Shumaila under the moon"></div>
   </div>
 
   <div class="page-card">
@@ -456,6 +466,21 @@
       });
     });
 
+    document.querySelectorAll('img').forEach(function (img) {
+      img.addEventListener('error', function onImgError() {
+        img.removeEventListener('error', onImgError);
+        var src = img.getAttribute('src') || '';
+        if (src.toLowerCase().endsWith('.jpeg')) {
+          var nextSrc = src.slice(0, -5) + '.jpg';
+          img.src = nextSrc;
+          var parent = img.closest('[data-full]');
+          if (parent && (parent.getAttribute('data-full') || '').toLowerCase().endsWith('.jpeg')) {
+            parent.setAttribute('data-full', nextSrc);
+          }
+        }
+      });
+    });
+
     var lb = document.getElementById('lightbox');
     var lbImg = document.getElementById('lightboxImg');
     document.querySelectorAll('[data-full]').forEach(function (item) {
@@ -465,8 +490,4 @@
         lb.classList.add('open');
       });
     });
-    if (lb) lb.addEventListener('click', function () { lb.classList.remove('open'); });
-  })();
-</script>
-</body>
-</html>
+    if (l
